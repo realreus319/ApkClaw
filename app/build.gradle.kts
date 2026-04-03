@@ -8,33 +8,31 @@ import java.util.Properties
 
 plugins {
     alias(libs.plugins.android.application)
+    id("org.jetbrains.kotlin.android")
+    id("org.jetbrains.kotlin.plugin.compose")
 }
 
 
 android {
     namespace = "com.apk.claw.android"
-    compileSdk {
-        version = release(36) {
-            minorApiLevel = 1
-        }
-    }
+    compileSdk = 35
 
     signingConfigs {
         create("release") {
             val props = Properties().apply {
                 rootProject.file("local.properties").takeIf { it.exists() }?.inputStream()?.use { load(it) }
             }
-            storeFile = file(props.getProperty("KEYSTORE_FILE", ""))
-            storePassword = props.getProperty("KEYSTORE_PASSWORD", "")
-            keyAlias = props.getProperty("KEY_ALIAS", "")
-            keyPassword = props.getProperty("KEY_PASSWORD", "")
+//            storeFile = file(props.getProperty("KEYSTORE_FILE", ""))
+//            storePassword = props.getProperty("KEYSTORE_PASSWORD", "")
+//            keyAlias = props.getProperty("KEY_ALIAS", "")
+//            keyPassword = props.getProperty("KEY_PASSWORD", "")
         }
     }
 
     defaultConfig {
         applicationId = "com.apk.claw.android"
         minSdk = 28
-        targetSdk = 36
+        targetSdk = 35
         versionCode = 2
         versionName = "0.0.2"
         buildConfigField("String", "VERSION_INFO", getVersionGit())
@@ -67,6 +65,10 @@ android {
     compileOptions {
         sourceCompatibility = JavaVersion.VERSION_17
         targetCompatibility = JavaVersion.VERSION_17
+    }
+
+    kotlinOptions {
+        jvmTarget = "17"
     }
 
     buildFeatures {
@@ -126,6 +128,20 @@ dependencies {
 
     // NanoHTTPD 嵌入式 HTTP 服务器（局域网配置服务）
     implementation(libs.nanohttpd)
+
+    // ── Compose ───────────────────────────────────────────────
+    implementation(platform(libs.androidx.compose.bom))
+    implementation(libs.androidx.ui)
+    implementation(libs.androidx.ui.graphics)
+    implementation(libs.androidx.ui.tooling.preview)
+    implementation(libs.androidx.material3)
+    implementation(libs.androidx.material.icons.extended)
+    implementation(libs.androidx.foundation)
+    implementation(libs.androidx.activity.compose)
+    debugImplementation(libs.androidx.ui.tooling)
+
+    // ── Navigation 3 ─────────────────────────────────────────
+    implementation(libs.androidx.navigation.compose)
 
 
     testImplementation(libs.junit)

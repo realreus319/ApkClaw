@@ -5,10 +5,10 @@ import android.os.Bundle
 import androidx.activity.OnBackPressedCallback
 import com.apk.claw.android.R
 import com.apk.claw.android.base.BaseActivity
-import com.apk.claw.android.ui.home.HomeActivity
+import com.apk.claw.android.ui.screenclaw.ScreenClawActivity
 
 /**
- * 启动页 - 始终进入首页，未配置 LLM 也可进入，可在设置中配置
+ * 启动页 - 重定向到 ScreenClawActivity
  */
 class SplashActivity : BaseActivity() {
 
@@ -20,7 +20,7 @@ class SplashActivity : BaseActivity() {
             override fun handleOnBackPressed() { /* 启动页不允许返回 */ }
         })
 
-        val intent = Intent(this, HomeActivity::class.java)
+        val intent = Intent(this, ScreenClawActivity::class.java)
         intent.flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK
         startActivity(intent)
         finish()

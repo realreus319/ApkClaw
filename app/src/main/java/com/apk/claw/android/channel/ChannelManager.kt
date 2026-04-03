@@ -19,6 +19,7 @@ enum class Channel(val displayName: String) {
     DISCORD("Discord"),
     TELEGRAM("Telegram"),
     WECHAT("WeChat"),
+    SCREENCLAW("ScreenClaw"),
 }
 
 object ChannelManager {
@@ -88,6 +89,7 @@ object ChannelManager {
             wechatBotToken?.takeIf { it.isNotEmpty() } ?: "",
             wechatApiBaseUrl?.takeIf { it.isNotEmpty() } ?: "",
         )
+        handlers[Channel.SCREENCLAW] = ScreenClawChannelHandler()
 
         handlers.values.forEach { it.init() }
         XLog.i(TAG, "ChannelManager 初始化完成")

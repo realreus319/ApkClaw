@@ -38,17 +38,25 @@
         android:supportsRtl="true"
         android:theme="@style/Theme.ApkClaw">
 
-        <!-- 启动页 -->
+        <!-- ScreenClaw 主界面（Compose + WebView） -->
         <activity
-            android:name=".ui.splash.SplashActivity"
+            android:name=".ui.screenclaw.ScreenClawActivity"
             android:exported="true"
-            android:screenOrientation="portrait"
-            android:theme="@style/Theme.ApkClaw.Splash">
+            android:screenOrientation="unspecified"
+            android:configChanges="orientation|screenSize|keyboardHidden"
+            android:theme="@style/Theme.ApkClaw">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
         </activity>
+
+        <!-- 启动页（重定向到 ScreenClawActivity） -->
+        <activity
+            android:name=".ui.splash.SplashActivity"
+            android:exported="false"
+            android:screenOrientation="portrait"
+            android:theme="@style/Theme.ApkClaw.Splash" />
 
 
         <activity

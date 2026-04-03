@@ -225,6 +225,24 @@
 -keep interface androidx.** { *; }
 
 # ============================================================
+# Compose
+# ============================================================
+-dontwarn androidx.compose.**
+-keep class androidx.compose.** { *; }
+-keep interface androidx.compose.** { *; }
+
+# Keep Compose stability annotations
+-keep class androidx.compose.runtime.** { *; }
+-keep class androidx.compose.ui.** { *; }
+-keep class androidx.compose.foundation.** { *; }
+-keep class androidx.compose.material3.** { *; }
+-keep class androidx.compose.material.** { *; }
+
+# Navigation
+-keep class androidx.navigation.** { *; }
+-keep interface androidx.navigation.** { *; }
+
+# ============================================================
 # glide-transformations (wasabeef)
 # ============================================================
 -dontwarn jp.wasabeef.glide.**

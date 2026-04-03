@@ -3,6 +3,7 @@ package com.apk.claw.android.tool
 import com.apk.claw.android.tool.impl.*
 import com.apk.claw.android.tool.impl.mobile.*
 import com.apk.claw.android.tool.impl.tv.*
+import com.apk.claw.android.tool.impl.screenclaw.*
 
 object ToolRegistry {
 
@@ -19,10 +20,19 @@ object ToolRegistry {
         deviceType = type
         tools.clear()
         registerCommonTools()
+        registerScreenClawTools()
         when (type) {
             DeviceType.TV -> registerTvTools()
             DeviceType.MOBILE -> registerMobileTools()
         }
+    }
+
+    private fun registerScreenClawTools() {
+        register(ReadFileTool())
+        register(WriteFileTool())
+        register(RenderHtmlTool())
+        register(WebviewScreenshotTool())
+        register(PushHtmlTool())
     }
 
     private fun registerCommonTools() {
